@@ -1,0 +1,1 @@
+Minecraft real; mundo Creative descartável; BE/GUI renderizados. IDs registrados: [basic, blank, complex, entity, item, pedestal, techne]

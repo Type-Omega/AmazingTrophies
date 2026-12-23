@@ -1,0 +1,11 @@
+{
+  "id": "qa.condition.inventory_remove",
+  "condition": {
+    "type": "inventory.remove",
+    "item": "minecraft:dirt",
+    "count": 64
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

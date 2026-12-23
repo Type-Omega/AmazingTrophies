@@ -1,0 +1,14 @@
+--- src/main/java/com/typeomega/amazingtrophies/api/AmazingTrophiesAPI.java	2026-12-23 15:35:40.647015003 -0300
++++ /home/raishxn/MineProjects/AmazingTrophies/src/main/java/com/typeomega/amazingtrophies/api/AmazingTrophiesAPI.java	2026-12-23 15:36:53.892449566 -0300
+@@ -61,7 +61,10 @@
+     public static void give(String trophyID, Player player, boolean withDescription) {
+         if (player.level().isClientSide) return;
+         ItemStack trophy = getTrophyWithNBT(trophyID, withDescription ? player : null);
+-        if (!player.getInventory().add(trophy) && !trophy.isEmpty()) player.drop(trophy, false);
++        if (!player.getInventory().add(trophy) && !trophy.isEmpty()) {
++            player.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
++                    player.level(), player.getX(), player.getY(), player.getZ(), trophy));
++        }
+     }
+ 
+     public static void registerTrophy(String id, TrophyProperties props) {

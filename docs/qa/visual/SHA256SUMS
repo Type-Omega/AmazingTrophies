@@ -1,0 +1,17 @@
+cbaf0d55c4638287d8d1874dbdf93e8d04b64accaaeeab0c421f6233006b6beb  ./01-mundo-ber.png
+c9c9bba66046b508003810db7499f5108bfa4cb825b207439c07f81b50627fc3  ./02-itens-bewlr.png
+2f625396f8ecb5390ea38a3bc9240b432e6054a1a7bfbe7ffe0cb57ed6ef8503  ./LEIA-ME.md
+cb7dc022df0d650525a8e43fb398752a5492e29f871426a2ddb8675392b0db08  ./cliente.log
+18360a233648da1cefc1ef3d3b7c4fed36b5fc3dc4d452c86ac247cef3c537b6  ./harness/VisualLab.java.txt
+aa8b1811acba6cc846d7c293a710d9fe4144e965957428db0cddd51b865ffee3  ./harness/fixtures/models/model.obj
+7d4ee7978dd428bd423e978c83be1260ea64ac7f8f21bcd27a7b84056dacbe03  ./harness/fixtures/models/qa.tcn
+072dd1dc259d5ccf34a699c4994e68f7ffa297087759e538de691d40644e9ed4  ./harness/fixtures/textures/blocks/texture.png
+a4c44c1857f031a54e5dacf7515e961e37358e78943cffe653191bf9aa1a0d65  ./harness/fixtures/trophies/basic.json
+fed4815e735ea194d325cfd6eba889f4547ebb13fc4122c2fd4539ab2e3b4ac0  ./harness/fixtures/trophies/blank.json
+f1276ab1930895aafc4550f6ca2b0884a94d0e21e8daf7eace2a2410def6718c  ./harness/fixtures/trophies/complex.json
+2c769f8f68b736e0091a3497d5caed8fde4d525a1a6da543c0185637e9563e2a  ./harness/fixtures/trophies/entity.json
+c05ac755929f848e72f4d3bc1c3cfda383cf8a9f88a8c878aa322eea3c975b7c  ./harness/fixtures/trophies/item.json
+3c6e772c00765595796447386e31dc02b2acadd186f29c4dda39d23df1f70c22  ./harness/fixtures/trophies/pedestal.json
+986c0d6cd1bddeb19d1117768779e5c7edbba4e0e7e0aa6ecb0e84fb91444494  ./harness/fixtures/trophies/techne.json
+f555662a8b596082c4ae6bd787ff2965137e1408ff972572826455fce1798f9c  ./harness/reproduzir.sh
+d6747f79870fce217a841be703e49e75839f4add18d6d97f2757a65a799a5e43  ./resultado.txt

@@ -1,0 +1,2 @@
+Upstream SHA-256: 2/2. OBJ: 72 vertices, 132 faces. PNG: 32 × 32.
+Locale keys, formatting and date/name arguments: 12 × 3.

@@ -1,0 +1,88 @@
+{
+    "id": "attack.entity.targets1",
+    "_comment": "Should trigger only if the player is attacking a pig",
+    "condition": {
+        "type": "attack.entity",
+        "entities": [
+            "Pig"
+        ],
+        "isEntitiesAllowList": true
+    },
+    "model": {
+        "type": "complex",
+        "metadata": {
+            "x": 0
+        },
+        "keys": {
+            "x": "minecraft:web"
+        },
+        "skipHalfOffset": [
+            "x"
+        ],
+        "structure": [
+            [
+                "x     x",
+                "       ",
+                "       ",
+                "       ",
+                "       ",
+                "       ",
+                "x     x"
+            ],
+            [
+                "       ",
+                " x   x ",
+                "       ",
+                "       ",
+                "       ",
+                " x   x ",
+                "       "
+            ],
+            [
+                "       ",
+                "       ",
+                "  x x  ",
+                "       ",
+                "  x x  ",
+                "       ",
+                "       "
+            ],
+            [
+                "       ",
+                "       ",
+                "       ",
+                "   x   ",
+                "       ",
+                "       ",
+                "       "
+            ],
+            [
+                "       ",
+                "       ",
+                "  x x  ",
+                "       ",
+                "  x x  ",
+                "       ",
+                "       "
+            ],
+            [
+                "       ",
+                " x   x ",
+                "       ",
+                "       ",
+                "       ",
+                " x   x ",
+                "       "
+            ],
+            [
+                "x     x",
+                "       ",
+                "       ",
+                "       ",
+                "       ",
+                "       ",
+                "x     x"
+            ]
+        ]
+    }
+}

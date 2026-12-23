@@ -1,0 +1,1 @@
+Estas são as fixtures originais de 1.7.10, sem conversão de registros de itens ou IDs de dimensões. Incluem exemplos propositalmente inválidos de diagnóstico; não são conteúdo ativo ou troféus padrão do port.

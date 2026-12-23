@@ -1,0 +1,3 @@
+Minecraft real; mundo Creative descartável; BE/GUI renderizados. IDs registrados: [basic, blank, complex, entity, item, pedestal, sync-witness, techne]
+Achievements: [sync-achievement]
+Snapshot witnesses: true

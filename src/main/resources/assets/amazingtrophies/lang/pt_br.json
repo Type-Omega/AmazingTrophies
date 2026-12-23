@@ -1,0 +1,14 @@
+{
+  "tile.amazingtrophies.trophy.name": "Troféu desconhecido",
+  "tile.amazingtrophies.trophy.name.desc": "Concedido a §3%1$s§7",
+  "tile.amazingtrophies.trophy.time.desc": "em §6%1$tF %1$tT",
+  "tile.amazingtrophies.trophy.unknownUsername.name.desc": "Concedido a §cum jogador desconhecido",
+  "tile.amazingtrophies.trophy.unknownUsername.time.desc": "em §6%1$tF %1$tT",
+  "amazingtrophies.uuid.invalid": "§cUUID inválido!",
+  "commands.trophy.usage": "/trophy award <trophyID> [player] [withDesc] OU /trophy list",
+  "commands.trophy.award.success": "Troféu %1$s concedido a %2$s",
+  "commands.trophy.award.wrongTrophyID": "O troféu %1$s não existe",
+  "commands.trophy.list": "Troféus registrados: %1$s",
+  "commands.trophy.list.empty": "Não há troféus registrados",
+  "block.amazingtrophies.trophy": "Troféu desconhecido"
+}

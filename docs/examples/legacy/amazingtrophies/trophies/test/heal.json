@@ -1,0 +1,14 @@
+{
+    "id": "heal",
+    "_comment": "Should trigger if the player heals themselves by at least 5HP",
+    "condition": {
+        "type": "heal",
+        "amount": 5.0
+    },
+    "model": {
+        "type": "entity",
+        "entity": "Boat",
+        "yawOffset": 90,
+        "yOffset": -0.021484375
+    }
+}

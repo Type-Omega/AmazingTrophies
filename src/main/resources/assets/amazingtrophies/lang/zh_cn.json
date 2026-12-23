@@ -1,0 +1,14 @@
+{
+  "tile.amazingtrophies.trophy.name": "未知奖杯",
+  "tile.amazingtrophies.trophy.name.desc": "颁发给 §3%1$s§7",
+  "tile.amazingtrophies.trophy.time.desc": "颁发时间：§6%1$tF %1$tT",
+  "tile.amazingtrophies.trophy.unknownUsername.name.desc": "颁发给§c未知玩家",
+  "tile.amazingtrophies.trophy.unknownUsername.time.desc": "颁发时间：§6%1$tF %1$tT",
+  "amazingtrophies.uuid.invalid": "§c无效的 UUID！",
+  "commands.trophy.usage": "/trophy award <trophyID> [player] [withDesc] 或 /trophy list",
+  "commands.trophy.award.success": "已将奖杯 %1$s 颁发给 %2$s",
+  "commands.trophy.award.wrongTrophyID": "奖杯 %1$s 不存在",
+  "commands.trophy.list": "已注册的奖杯：%1$s",
+  "commands.trophy.list.empty": "尚未注册任何奖杯",
+  "block.amazingtrophies.trophy": "未知奖杯"
+}

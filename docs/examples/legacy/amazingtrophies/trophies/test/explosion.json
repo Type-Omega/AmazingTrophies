@@ -1,0 +1,27 @@
+{
+    "id": "explosion",
+    "_comment": "Should trigger only if the player causes an explosion (note: igniting TNT only counts when done with Flint and Steel) of size 2 or larger",
+    "condition": {
+        "type": "explosion",
+        "size": 2.0
+    },
+    "model": {
+        "type": "complex",
+        "metadata": {
+            "x": 0,
+            "y": 10
+        },
+        "keys": {
+            "x": "minecraft:stained_glass",
+            "y": "minecraft:stained_glass"
+        },
+        "structure": [
+            [
+                "yxy",
+                "xyx",
+                "yxy",
+                "xyx"
+            ]
+        ]
+    }
+}

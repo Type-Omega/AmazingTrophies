@@ -1,0 +1,1 @@
+{"id":"qa_achievement_reward","model":{"type":"pedestal"},"condition":{"type":"achievement","id":"qa_achievement"}}

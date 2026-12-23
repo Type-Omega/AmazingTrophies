@@ -1,0 +1,103 @@
+package com.typeomega.amazingtrophies.client;
+import com.typeomega.amazingtrophies.*;
+import com.typeomega.amazingtrophies.api.AmazingTrophiesAPI;
+import com.typeomega.amazingtrophies.trophy.*;
+import java.nio.file.*;
+import java.util.UUID;
+import net.minecraft.client.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+@Mod.EventBusSubscriber(modid="amazingtrophies",value=Dist.CLIENT)
+public class VisualLab {
+ static boolean creating=false, placed=false; static volatile boolean ready=false; static int frames=0, stage=0;
+ static final String[] ids={"pedestal","basic","entity","item","complex","techne","blank","unknown"};
+ static final String[] legend={"Pedestal","OBJ original","Entidade","Item + glint","Complexo","Techne","Sem modelo","ID ausente"};
+ static final Path out=Path.of("qa");
+ static CompoundTag tag(String id) {var t=new CompoundTag(); t.putString("trophyID",id);t.putString("uuid","00000000-0000-4000-a000-000000000001");t.putString("name","Trophy QA");t.putLong("time",1641038400000L);return t;}
+ static void build(MinecraftServer server, UUID who){
+  var l=server.overworld();
+  l.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,server);
+  l.getGameRules().getRule(GameRules.RULE_WEATHER_CYCLE).set(false,server);
+  l.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
+  l.setDayTime(6000L);
+  for(int x=-10;x<=11;x++) for(int z=-4;z<=9;z++) l.setBlockAndUpdate(new BlockPos(x,71,z),Blocks.SMOOTH_QUARTZ.defaultBlockState());
+  for(int x=-10;x<=11;x++) for(int y=72;y<78;y++) l.setBlockAndUpdate(new BlockPos(x,y,-3),Blocks.GRAY_CONCRETE.defaultBlockState());
+  for(int i=0;i<5;i++){
+   var pos=new BlockPos(i*2-4,72,0);
+   l.setBlockAndUpdate(pos,AmazingTrophies.TROPHY.get().defaultBlockState().setValue(BlockTrophy.ROTATION,8));
+   var be=(TileEntityTrophy)l.getBlockEntity(pos);
+   be.copyFromNBT(tag(ids[i]));be.setChanged();
+   l.sendBlockUpdated(pos,l.getBlockState(pos),l.getBlockState(pos),3);
+  }
+  server.getPlayerList().getPlayer(who).teleportTo(l,.5,72,7.3,180,11.5F);
+  System.out.println("VISUAL_LAB blocks="+5+" world="+l.dimension().location());
+  ready=true;
+ }
+ @SubscribeEvent public static void client(TickEvent.ClientTickEvent e) {
+  if(e.phase!=TickEvent.Phase.END)return;
+  var mc=Minecraft.getInstance();
+  if(!creating && mc.screen instanceof TitleScreen && mc.getOverlay()==null){
+   creating=true; System.out.println("VISUAL_LAB create disposable flat world");
+   mc.execute(()->mc.createWorldOpenFlows().createFreshLevel("TrophyVisual",
+      new LevelSettings("TrophyVisual",GameType.CREATIVE,false,Difficulty.PEACEFUL,true,new GameRules(),WorldDataConfiguration.DEFAULT),
+      new WorldOptions(9000L,false,false),r->r.registryOrThrow(Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).createWorldDimensions()));
+  }
+  if(!placed && mc.level!=null && mc.player!=null && mc.getSingleplayerServer()!=null && mc.screen==null){
+   placed=true;var server=mc.getSingleplayerServer();UUID who=mc.player.getUUID();
+   server.execute(()->build(server,who));mc.options.hideGui=true;
+  }
+ }
+ @SubscribeEvent public static void frame(TickEvent.RenderTickEvent e) {
+  if(e.phase!=TickEvent.Phase.END || !ready) return;
+  var mc=Minecraft.getInstance();
+  if(mc.level==null||mc.player==null||!(mc.level.getBlockEntity(new BlockPos(0,72,0)) instanceof TileEntityTrophy)) return;
+  try {
+   if(++frames<65) return;
+   if(stage==0) {
+    capture(mc,"01-mundo-ber.png");stage++;frames=0;mc.options.hideGui=false;mc.setScreen(new Gallery());
+   } else if(stage==1) {
+    capture(mc,"02-itens-bewlr.png");stage++;frames=0;
+    Files.writeString(out.resolve("resultado.txt"),"Minecraft real; mundo Creative descartável; BE/GUI renderizados. IDs registrados: "+AmazingTrophiesAPI.getTrophyIDs()+"\n");
+    mc.stop();
+   }
+  } catch(Exception ex) {ex.printStackTrace();mc.stop();}
+ }
+ static void capture(Minecraft mc,String path)throws Exception{
+  Files.createDirectories(out);
+  try(var pixels=Screenshot.takeScreenshot(mc.getMainRenderTarget())){pixels.writeToFile(out.resolve(path));}
+  System.out.println("VISUAL_LAB capture="+path);
+ }
+ static final class Gallery extends Screen {
+  Gallery(){super(Component.literal("QA de renderização"));}
+  @Override public boolean isPauseScreen(){return false;}
+  @Override public void render(GuiGraphics g,int mx,int my,float pt) {
+   var mc=Minecraft.getInstance();
+   g.fill(0,0,width,height,0xff20252c);
+   g.drawCenteredString(mc.font,"Amazing Trophies  |  Forge 1.20.1  |  itens pelo renderer do Minecraft",width/2,12,0xffeeeeee);
+   for(int i=0;i<ids.length;i++){
+    int cw=width/4,ch=(height-40)/2,cx=(i%4)*cw+cw/2,cy=35+(i/4)*ch;
+    g.fill(cx-cw/2+3,cy,cx+cw/2-3,cy+ch-4,0xff313942);
+    float scale=Math.min((cw-15)/19f,(ch-24)/19f);
+    ItemStack stack=AmazingTrophiesAPI.getTrophyWithNBT(ids[i],null);stack.setTag(tag(ids[i]));
+    g.pose().pushPose();g.pose().translate(cx-8*scale,cy+(ch-20)/2f-8*scale,0);g.pose().scale(scale,scale,1);g.renderItem(stack,0,0);g.pose().popPose();
+    g.drawCenteredString(mc.font,legend[i],cx,cy+ch-19,0xffeeeeee);
+   }
+  }
+ }
+}

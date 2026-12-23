@@ -1,0 +1,39 @@
+{
+    "id": "attack.entity.damage",
+    "_comment": "Should trigger if the player deals at least 5 damage to any living entity",
+    "condition": {
+        "type": "attack.entity",
+        "damage": 5.0
+    },
+    "model": {
+        "type": "complex",
+        "metadata": {
+            "x": 0,
+            "y": 10
+        },
+        "keys": {
+            "x": "minecraft:stained_glass",
+            "y": "minecraft:stained_glass"
+        },
+        "structure": [
+            [
+                "y",
+                "x",
+                "y",
+                "x"
+            ],
+            [
+                "x",
+                "y",
+                "x",
+                "y"
+            ],
+            [
+                "y",
+                "x",
+                "y",
+                "x"
+            ]
+        ]
+    }
+}

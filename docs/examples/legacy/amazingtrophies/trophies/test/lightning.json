@@ -1,0 +1,13 @@
+{
+    "id": "lightning",
+    "_comment": "Should trigger if the player is struck by lightning",
+    "condition": {
+        "type": "lightning"
+    },
+    "model": {
+        "type": "item",
+        "registryName": "minecraft:lit_furnace",
+        "meta": 2,
+        "yawOffset": -90.0
+    }
+}

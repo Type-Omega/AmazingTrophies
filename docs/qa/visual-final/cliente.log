@@ -1,0 +1,13 @@
+[15:36:45] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 23.1.7, 256 bits) GL version 4.6 (Core Profile) Mesa 26.3.3-arch3.1, Mesa
+[15:37:00] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.23 Initialized
+[15:37:01] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, amazingtrophies:custom_assets
+VISUAL_LAB create disposable flat world
+VISUAL_LAB witnesses absent in local client snapshot
+[15:37:19] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+VISUAL_LAB blocks=5 world=minecraft:overworld
+VISUAL_LAB snapshot sync verified: new trophy + achievement absent locally, visible after connection
+VISUAL_LAB capture=01-mundo-ber.png
+VISUAL_LAB capture=02-itens-bewlr.png
+[15:37:25] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[15:37:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 55s

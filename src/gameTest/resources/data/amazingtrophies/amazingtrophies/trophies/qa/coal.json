@@ -1,0 +1,11 @@
+{
+  "id": "qa.condition.coal",
+  "condition": {
+    "type": "item.smelt",
+    "item": "minecraft:coal",
+    "meta": 1
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

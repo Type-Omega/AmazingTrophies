@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.91'
+}
+
+group = maven_group
+version = mod_version
+base { archivesName = archives_base_name }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+sourceSets {
+    gameTest {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
+legacyForge {
+    version = "${minecraft_version}-${forge_version}"
+    parchment {
+        mappingsVersion = project.mapping_version
+        minecraftVersion = project.minecraft_version
+    }
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+        amazingtrophies_tests { sourceSet(sourceSets.gameTest) }
+    }
+    runs {
+        configureEach {
+            sourceSet = sourceSets.main
+            systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
+        }
+        client { client(); gameDirectory = file("run/client"); loadedMods = [legacyForge.mods.amazingtrophies] }
+        server { server(); gameDirectory = file('run/server'); programArguments.add('--nogui'); loadedMods = [legacyForge.mods.amazingtrophies] }
+        gameTestServer {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest')
+            sourceSet = sourceSets.gameTest
+            loadedMods = [legacyForge.mods."amazingtrophies", legacyForge.mods."amazingtrophies_tests"]
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources) {
+    def replacements = [mod_id:mod_id, mod_version:mod_version, minecraft_version:minecraft_version, forge_version:forge_version]
+    inputs.properties replacements
+    filesMatching('META-INF/mods.toml') { expand replacements }
+}
+tasks.withType(Jar).configureEach {
+    from('LICENSE') { into 'META-INF' }
+    from('licenses') { into 'META-INF/licenses' }
+    from('THIRD_PARTY_NOTICES.md') { into 'META-INF' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.named('jar') { finalizedBy 'reobfJar' }

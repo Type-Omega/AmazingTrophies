@@ -1,0 +1,9 @@
+[15:30:02] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 23.1.7, 256 bits) GL version 4.6 (Core Profile) Mesa 26.3.3-arch3.1, Mesa
+[15:30:07] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.23 Initialized
+[15:30:07] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, amazingtrophies:custom_assets
+VISUAL_LAB create disposable flat world
+VISUAL_LAB blocks=5 world=minecraft:overworld
+VISUAL_LAB capture=01-mundo-ber.png
+VISUAL_LAB capture=02-itens-bewlr.png
+[15:30:19] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+BUILD SUCCESSFUL in 24s

@@ -1,0 +1,11 @@
+{
+  "id": "qa.condition.inventory_total",
+  "condition": {
+    "type": "inventory.total",
+    "item": "minecraft:dirt",
+    "count": 65
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

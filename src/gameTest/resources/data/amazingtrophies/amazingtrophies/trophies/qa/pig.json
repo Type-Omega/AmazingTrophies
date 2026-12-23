@@ -1,0 +1,14 @@
+{
+  "id": "qa.condition.pig",
+  "condition": {
+    "type": "attack.entity",
+    "entities": [
+      "Pig"
+    ],
+    "isEntitiesAllowList": true,
+    "damage": 5
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "qa.condition.craft",
+  "condition": {
+    "type": "item.craft",
+    "item": "minecraft:diamond"
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

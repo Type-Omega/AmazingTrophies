@@ -1,0 +1,17 @@
+{
+    "id": "attack.entity.targets2",
+    "_comment": "Should trigger only if the player is attacking a cow or a sheep",
+    "condition": {
+        "type": "attack.entity",
+        "entities": [
+            "net.minecraft.entity.passive.EntityCow",
+            "net.minecraft.entity.passive.EntitySheep"
+        ],
+        "isEntitiesAllowList": true
+    },
+    "model": {
+        "type": "item",
+        "registryName": "minecraft:firework_charge",
+        "nbt": "{Explosion:{Colors:[2437522]}}"
+    }
+}

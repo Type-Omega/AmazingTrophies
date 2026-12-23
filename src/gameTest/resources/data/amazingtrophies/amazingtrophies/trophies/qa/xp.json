@@ -1,0 +1,10 @@
+{
+  "id": "qa.condition.xp",
+  "condition": {
+    "type": "xp",
+    "amount": 5
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

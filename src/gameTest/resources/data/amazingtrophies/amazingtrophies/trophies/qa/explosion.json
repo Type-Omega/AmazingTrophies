@@ -1,0 +1,10 @@
+{
+  "id": "qa.condition.explosion",
+  "condition": {
+    "type": "explosion",
+    "size": 3
+  },
+  "model": {
+    "type": "pedestal"
+  }
+}

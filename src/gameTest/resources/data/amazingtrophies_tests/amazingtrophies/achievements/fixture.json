@@ -1,0 +1,1 @@
+{"id":"qa_achievement","x":2,"y":3,"page":"QA","icon":{"registryName":"minecraft:diamond"},"condition":{"type":"item.craft","item":"minecraft:diamond"}}

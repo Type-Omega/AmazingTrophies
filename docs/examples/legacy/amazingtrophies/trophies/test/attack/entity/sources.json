@@ -1,0 +1,31 @@
+{
+    "id": "attack.entity.sources",
+    "_comment": "Should trigger only if the player shoots any living entity with an arrow",
+    "condition": {
+        "type": "attack.entity",
+        "damageTypes": [
+            "arrow"
+        ],
+        "isDamageTypesAllowList": true
+    },
+    "model": {
+        "type": "complex",
+        "metadata": {
+            "x": 0
+        },
+        "keys": {
+            "x": "minecraft:beacon"
+        },
+        "structure": [
+            [
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x",
+                "x"
+            ]
+        ]
+    }
+}
